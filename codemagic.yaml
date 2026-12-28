@@ -1,0 +1,29 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned iOS IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen
+      - name: Generate Xcode Project
+        script: |
+          xcodegen generate
+      - name: Build Unsigned App
+        script: |
+          xcodebuild -project NativeMoto.xcodeproj \
+            -scheme NativeMoto \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/NativeMoto.app Payload/
+          zip -r NativeMoto.ipa Payload
+    artifacts:
+      - NativeMoto.ipa
