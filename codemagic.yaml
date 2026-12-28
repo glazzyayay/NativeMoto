@@ -25,5 +25,6 @@ workflows:
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/NativeMoto.app Payload/
           zip -r NativeMoto.ipa Payload
+          zip NativeMoto-IPA.zip NativeMoto.ipa
     artifacts:
-      - NativeMoto.ipa
+      - NativeMoto-IPA.zip
