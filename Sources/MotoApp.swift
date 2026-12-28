@@ -7,6 +7,7 @@ struct MotoApp: App {
             GameView()
                 .statusBarHidden(true)
                 .ignoresSafeArea()
+                .preferredColorScheme(.dark)
         }
     }
 }
